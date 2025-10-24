@@ -7,6 +7,7 @@ import LocomotiveProvider from "@/hook/LocomotiveProvider";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import SingleBox from "@/components/SingleBox";
+import { ScrollSmoother } from "gsap/all";
 
 const IntroToGsap = () => {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -14,8 +15,13 @@ const IntroToGsap = () => {
   useEffect(() => {
     LocomotiveProvider();
   }, []);
+  gsap.registerPlugin(ScrollSmoother)
 
   useGSAP(() => {
+    // let smoother = ScrollSmoother.create({
+    //   smooth: 2,
+    //   effects: true
+    // })
     // gsap animation here
     const t1 = gsap.timeline();
     t1.to(".hero-title", {
@@ -55,6 +61,7 @@ const IntroToGsap = () => {
       duration: 2,
       // scale: 0.5,
       rotation: "160",
+      ease: "power2.inout"
     })
   });
 
